@@ -158,5 +158,36 @@ if(REVIEWS.length){var g=document.getElementById("revs");g.innerHTML=REVIEWS.map
 try{if(!sessionStorage.getItem("gv")){sessionStorage.setItem("gv","1");h("visit")}}catch(x){h("visit")}
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a");if(!a)return;var u=a.href||"";if(/for\.Mac\.zip/.test(u))h("dl_mac");else if(/Setup\.exe/.test(u))h("dl_win");else if(/buy\.stripe\.com/.test(u))h("buy")});
 document.querySelectorAll("video").forEach(function(v){v.addEventListener("play",function(){if(!v.dataset.p){v.dataset.p="1";h("video")}})})})();</script>
+<style>#gate::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}</style>
+<dialog id="gate" style="max-width:460px;width:92vw;padding:0;border:1px solid var(--ln);border-radius:18px;background:#101216;color:var(--tx)">
+<form id="gf" method="dialog" style="padding:28px 26px 22px;text-align:center">
+<div style="font-weight:800;letter-spacing:.28em;font-size:30px">GRÆY</div><div style="font-weight:700;letter-spacing:.42em;color:#1e90ff;font-size:10px;margin-top:4px">DJ STUDIO</div>
+<h3 style="margin:20px 0 6px;font-size:22px">Your free trial is one step away</h3>
+<p style="color:var(--dim);margin:0 0 18px;font-size:15px">Enter your email to download <b id="gos" style="color:var(--tx)">GRÆY DJ STUDIO</b>.</p>
+<input id="gem" type="email" required autocomplete="email" placeholder="you@email.com" style="width:100%;box-sizing:border-box;font-size:16px;padding:13px 14px;border-radius:12px;border:1px solid var(--ln);background:#0b0d11;color:var(--tx)">
+<label style="display:flex;gap:8px;align-items:flex-start;text-align:left;margin:12px 0 0;color:var(--dim);font-size:14px"><input id="gup" type="checkbox" style="margin-top:3px">Send me updates and DJ tips (you can unsubscribe anytime)</label>
+<p id="gerr" style="color:#ff6b6b;font-size:14px;min-height:18px;margin:8px 0 0"></p>
+<button class="btn" type="submit" id="gbtn" style="width:100%;margin-top:6px">Download free trial</button>
+<p style="color:var(--dim);font-size:13px;margin:16px 0 8px">Follow for tips and new features:</p>
+<div class="soc" id="gsoc" style="justify-content:center;margin:0"></div>
+<p style="color:var(--dim);font-size:12px;margin:14px 0 0">We only use your email for GRÆY. No spam, never sold. <a href="privacy.html" style="color:var(--dim)">Privacy</a> · <a href="#" id="gx" style="color:var(--dim)">Close</a></p>
+</form></dialog>
+<script>/* Download gate: asks for an email before the download starts. Remembers it on this device so they're only asked once. */
+(function(){var W="https://graey-keys.getgraey.workers.dev/signup",g=document.getElementById("gate"),pend=null;
+function src(){var r=(document.referrer||"").toLowerCase(),q=new URLSearchParams(location.search),u=(q.get("utm_source")||q.get("ref")||"").toLowerCase();var t=u||r;return /tiktok/.test(t)?"tiktok":/instagram|ig\b/.test(t)?"instagram":/youtube|youtu\.be/.test(t)?"youtube":t?(u||new URL(document.referrer).hostname):"direct"}
+var S=src();try{if(!sessionStorage.getItem("gsrc"))sessionStorage.setItem("gsrc",S);S=sessionStorage.getItem("gsrc")}catch(x){}
+var soc=document.querySelector("footer .soc");if(soc){var box=document.getElementById("gsoc");box.innerHTML=soc.innerHTML;var first=box.querySelector('a[href*="'+(S==="tiktok"?"tiktok":S==="instagram"?"instagram":S==="youtube"?"youtube":"~")+'"]');if(first){box.prepend(first);first.style.borderColor="#1e90ff";first.insertAdjacentText("beforeend"," ✓ Follow")}}
+function go(){if(!pend)return;var u=pend;pend=null;g.close();location.href=u}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a");if(!a)return;var u=a.href||"";if(!/for\.Mac\.zip|Setup\.exe/.test(u))return;
+ var have=null;try{have=localStorage.getItem("graeyEmail")}catch(x){}if(have)return;e.preventDefault();e.stopPropagation();pend=u;
+ document.getElementById("gos").textContent=/Mac/.test(u)?"GRÆY DJ STUDIO for Mac":"GRÆY DJ STUDIO for Windows";document.getElementById("gerr").textContent="";g.showModal();setTimeout(function(){document.getElementById("gem").focus()},50)},true);
+document.getElementById("gx").onclick=function(e){e.preventDefault();pend=null;g.close()};
+document.getElementById("gf").addEventListener("submit",function(e){e.preventDefault();var em=document.getElementById("gem").value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){document.getElementById("gerr").textContent="Please enter a real email.";return}
+ var b=document.getElementById("gbtn");b.disabled=true;b.textContent="Starting your download...";var done=false,fin=function(){if(done)return;done=true;try{localStorage.setItem("graeyEmail",em)}catch(x){}
+  try{navigator.sendBeacon("https://graey-keys.getgraey.workers.dev/hit",JSON.stringify({e:/Mac/.test(pend||"")?"dl_mac":"dl_win"}))}catch(x){}b.disabled=false;b.textContent="Download free trial";go()};
+ fetch(W,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email:em,src:S,updates:document.getElementById("gup").checked,os:/Mac/.test(pend||"")?"mac":"win"})}).then(fin,fin);setTimeout(fin,4000)});
+})();</script>
+
 </body>
 </html>
