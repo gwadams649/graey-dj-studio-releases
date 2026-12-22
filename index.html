@@ -7,7 +7,11 @@
 <meta name="description" content="Pick two songs. GRÆY DJ STUDIO finds the best transitions between them and shows every move on an animated copy of your DJ controller. Mac and Windows. $39.99 once, 7-day free trial.">
 <meta property="og:title" content="GRÆY DJ STUDIO">
 <meta property="og:description" content="Pick two songs. Learn the transition on your own board.">
-<meta property="og:image" content="assets/lab.jpg">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#08090b">
+<meta property="og:type" content="website"><meta property="og:site_name" content="GRÆY DJ STUDIO"><meta property="og:url" content="https://gwadams649.github.io/graey-dj-studio-releases/">
+<meta property="og:image" content="https://gwadams649.github.io/graey-dj-studio-releases/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="GRÆY DJ STUDIO: learn real transitions on your own DJ board">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://gwadams649.github.io/graey-dj-studio-releases/assets/og.jpg">
 <style>
 :root{--bg:#08090b;--p1:#101216;--p2:#171a20;--ln:#262a33;--tx:#e8eaee;--dim:#8e95a3;--bl:#1e90ff;--b2:#37c3ff;--or:#ff8a3d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -47,11 +51,16 @@ summary{cursor:pointer;font-weight:700}details p{color:#b9bfca;margin:10px 0 0}
 footer{border-top:1px solid var(--ln);padding:28px 0 46px;color:var(--dim);font-size:14px}
 footer a{color:var(--dim);margin-right:16px}
 .tag{display:inline-block;border:1px solid var(--ln);border-radius:999px;padding:4px 12px;font-size:13px;color:#c3c8d2;margin:0 6px 8px 0}
+.nl{display:flex;align-items:center;gap:22px}.nl a.t{color:var(--dim);text-decoration:none;font-size:15px;font-weight:600}.nl a.t:hover{color:var(--tx)}
+@media(max-width:640px){.nl a.t{display:none}}
+.soc{display:flex;gap:10px;margin:0 0 16px}.soc a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ln);border-radius:999px;padding:7px 14px;color:var(--tx);text-decoration:none;font-size:14px;margin:0}
+.soc a:hover{border-color:var(--b2)}.soc svg{width:15px;height:15px;fill:currentColor}
+footer .cols{display:flex;flex-wrap:wrap;gap:8px 0;margin-bottom:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><div class="logo">GRÆY<small>DJ STUDIO</small></div><a class="btn sm" href="#buy">Try free</a></nav>
+<nav><a class="logo" href="index.html" style="text-decoration:none;color:inherit">GRÆY<small>DJ STUDIO</small></a><div class="nl"><a class="t" href="index.html#how">How it works</a><a class="t" href="controllers.html">Controllers</a><a class="t" href="whats-new.html">What's new</a><a class="btn sm" href="index.html#buy">Try free</a></div></nav>
 
 <header>
 <h1>Learn real transitions<br>on <em>your own DJ board</em></h1>
@@ -94,7 +103,7 @@ footer a{color:var(--dim);margin-right:16px}
 <h2>What you get</h2>
 <p class="sub">Everything runs on your own computer.</p>
 <div class="grid">
-<div class="card"><span class="ico">🎛️</span><b>Works with your controller</b><p>Pick your board from a list of 170+ controllers. Exact drawings of 17 boards so far, including the Pioneer DDJ-FLX4, DDJ-400, DDJ-200, DDJ-FLX2, FLX6, FLX10, REV1, REV5, REV7, XDJ-RX3, XDJ-XZ, OPUS-QUAD and Numark Mixtrack Pro FX, Platinum FX and Party Mix II, with more being added. Other boards use the closest layout.</p></div>
+<div class="card"><span class="ico">🎛️</span><b>Works with your controller</b><p>Pick your board from a list of 170+ controllers. Exact drawings of 15 boards so far: Pioneer DJ / AlphaTheta DDJ-FLX4, DDJ-FLX2, DDJ-200, DDJ-FLX6, DDJ-FLX6-GT, DDJ-FLX10, DDJ-REV1, REV5, REV7, XDJ-RX3, XDJ-XZ and OPUS-QUAD, and Numark Mixtrack Pro FX, Mixtrack Platinum FX and Party Mix II. Every other board uses the closest layout. <a href="controllers.html">See all controllers</a></p></div>
 <div class="card"><span class="ico">🎧</span><b>Hear it before you try it</b><p>Every idea plays back as real audio, and Full songs plays both tracks start to finish with the mix in the middle.</p></div>
 <div class="card"><span class="ico">⭐</span><b>Learns your taste</b><p>Rate ideas Amazing, Okay or Bad, and the next ones lean toward what you like.</p></div>
 <div class="card"><span class="ico">📍</span><b>Hot cues for rekordbox</b><p>Export the cue points for a transition straight into rekordbox.</p></div>
@@ -119,6 +128,15 @@ footer a{color:var(--dim);margin-right:16px}
 </div>
 </section>
 
+<section id="reviews" hidden>
+<h2>What DJs say</h2>
+<div class="grid" id="revs"></div>
+</section>
+<script>/* Real reviews only, added with the DJ's OK: {q:"what they said", n:"name or handle", b:"their board"}. Hidden while empty. */
+var REVIEWS=[];
+if(REVIEWS.length){var g=document.getElementById("revs");g.innerHTML=REVIEWS.map(function(r){return '<div class="card"><p style="font-size:16px;color:#e8eaee">“'+r.q.replace(/</g,"&lt;")+'”</p><b style="margin-top:12px">'+r.n.replace(/</g,"&lt;")+'</b><p>'+(r.b||"").replace(/</g,"&lt;")+'</p></div>'}).join("");document.getElementById("reviews").hidden=false}
+</script>
+
 <section>
 <h2>Questions</h2>
 <details><summary>Does it come with music?</summary><p>No. You use your own music files (MP3, WAV, AIFF, FLAC and more). The app never sells, streams or uploads music.</p></details>
@@ -130,9 +148,15 @@ footer a{color:var(--dim);margin-right:16px}
 </section>
 
 <footer>
-<a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:getgraey@gmail.com">Support: getgraey@gmail.com</a>
-<p>© 2026 GRÆY DJ STUDIO. Not affiliated with Pioneer DJ, AlphaTheta, rekordbox, Denon DJ or any other brand named here; names are used only to say which equipment works with the app.</p>
+<div class="soc"><a href="https://www.tiktok.com/@graey06" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.8 7.8 0 0 0 4.4 1.4V6.7a4.5 4.5 0 0 1-4.4-4.7z"/></svg>TikTok</a><a href="https://www.instagram.com/what_if_you_tv/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1c-2.7-.1-4-1.4-4.1-4.1-.1-1-.1-1.3-.1-4s0-3 .1-4C3.9 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1zM12 2C9.3 2 8.9 2 7.9 2 4.3 2.2 2.2 4.2 2 7.9 2 8.9 2 9.3 2 12s0 3.1.1 4.1c.2 3.6 2.2 5.7 5.8 5.8 1 .1 1.4.1 4.1.1s3.1 0 4.1-.1c3.6-.2 5.7-2.2 5.8-5.8.1-1 .1-1.4.1-4.1s0-3.1-.1-4.1c-.2-3.6-2.2-5.7-5.8-5.8C15.1 2 14.7 2 12 2z"/></svg>Instagram</a><a href="https://www.youtube.com/channel/UCES6L036bXrK7te_ZJcGxbA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15V9l5.8 3-5.8 3z"/></svg>YouTube</a></div>
+<div class="cols"><a href="index.html">Home</a><a href="controllers.html">Controllers</a><a href="whats-new.html">What's new</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a><a href="mailto:getgraey@gmail.com?subject=GR%C3%86Y%20DJ%20STUDIO%20feedback">Send feedback</a><a href="mailto:getgraey@gmail.com">Support: getgraey@gmail.com</a></div>
+<p>© 2026 GRÆY DJ STUDIO. Not affiliated with Pioneer DJ, AlphaTheta, rekordbox, Numark, Denon DJ or any other brand named here; names are used only to say which equipment works with the app.</p>
 </footer>
 </div>
+<script>/* Anonymous counts only: visits, download and buy clicks, video plays. No cookies, nothing personal. */
+(function(){var U="https://graey-keys.getgraey.workers.dev/hit";function h(e){try{navigator.sendBeacon(U,JSON.stringify({e:e}))}catch(x){}}
+try{if(!sessionStorage.getItem("gv")){sessionStorage.setItem("gv","1");h("visit")}}catch(x){h("visit")}
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("a");if(!a)return;var u=a.href||"";if(/for\.Mac\.zip/.test(u))h("dl_mac");else if(/Setup\.exe/.test(u))h("dl_win");else if(/buy\.stripe\.com/.test(u))h("buy")});
+document.querySelectorAll("video").forEach(function(v){v.addEventListener("play",function(){if(!v.dataset.p){v.dataset.p="1";h("video")}})})})();</script>
 </body>
 </html>
