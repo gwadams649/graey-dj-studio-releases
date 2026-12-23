@@ -149,6 +149,17 @@ if(REVIEWS.length){var g=document.getElementById("revs");g.innerHTML=REVIEWS.map
 <details><summary>Does it need the internet?</summary><p>Only to download it, check for updates and activate your key. Everything else works offline.</p></details>
 <details><summary>Can I get a refund?</summary><p>Try it free for 7 days first. If you buy it and it won't run on your computer, email us within 14 days for a full refund.</p></details>
 <details><summary>Why does my computer warn me the first time I open it?</summary><p>GRÆY DJ STUDIO is a new app from an independent developer. On Mac, right-click the app and choose Open. On Windows, click More info, then Run anyway. You only do this once.</p></details>
+<details id="verify"><summary>How do I check my download is the real file? (SHA-256)</summary><p>Each download has a SHA-256 fingerprint. If yours matches the one below, it's exactly the file we published. The app also checks every update this way before installing it.</p>
+<div id="shalist" style="font:12px/1.6 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--dim)">Loading the latest fingerprints...</div>
+<p style="font-size:14px">Windows: open Command Prompt and run <code>certutil -hashfile "GRAEY.DJ.STUDIO.Setup.exe" SHA256</code><br>Mac: open Terminal and run <code>shasum -a 256 GRAEY.DJ.STUDIO.for.Mac.zip</code></p></details>
+<script>/* Shows the SHA-256 GitHub recorded for each file in the latest release */
+(function(){var el=document.getElementById("shalist");if(!el||!window.fetch)return;
+fetch("https://api.github.com/repos/gwadams649/graey-dj-studio-releases/releases/latest").then(function(r){return r.json()}).then(function(j){
+var nice={"GRAEY.DJ.STUDIO.Setup.exe":"Windows installer","GRAEY.DJ.STUDIO.for.Mac.zip":"Mac","GRAEY.DJ.STUDIO.for.Windows.zip":"Windows (zip)"};
+var h="<div style='margin-bottom:6px;color:var(--tx)'>Version "+(j.tag_name||"")+"</div>";
+(j.assets||[]).forEach(function(a){if(!nice[a.name]||!a.digest)return;h+="<div><b style='color:var(--tx)'>"+nice[a.name]+"</b> ("+a.name+")<br>"+a.digest.replace("sha256:","")+"</div>"});
+el.innerHTML=h}).catch(function(){el.innerHTML='See the "SHA-256" list on the <a href="https://github.com/gwadams649/graey-dj-studio-releases/releases/latest">latest release</a>.'})})();
+</script>
 </section>
 
 <footer>
